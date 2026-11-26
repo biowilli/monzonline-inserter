@@ -25,7 +25,9 @@
     "build": "rimraf dist && tsc && rimraf dist/tests/ && copyfiles -u 1 \"src/**/*.{html,json,png}\" dist",
     "test": "rimraf dist && ava && rimraf dist/tests",
     "lint": "xo --fix",
-    "format": "xo --fix --prettier"
+    "format": "xo --fix --prettier",
+    "store:status": "node store.js status",
+    "store:publish": "node store.js publish"
   },
   "ava": {
     "failFast": true,

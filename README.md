@@ -54,6 +54,28 @@ Users should review the Amazon Affiliate Program’s terms and conditions to ful
 - [x] Add unit tests
 - [x] Add Firefox support
 
+### 🚀 Release
+
+Chrome releases go through the Chrome Web Store API v2 (v1.1 was shut down on 2026-10-15), so no browser is needed:
+
+```sh
+npm run zip            # builds releases/<date>_v<version>_chrome_monzonline-inserter.zip
+npm run store:status   # published and submitted revision with state and version
+npm run store:publish  # uploads the newest zip for package.json's version and submits it for review
+```
+
+`store:publish` uses `DEFAULT_PUBLISH`, so the version goes live automatically once the review passes. It does nothing if that version is already live or already in review.
+
+One-time setup (credentials live in `.env`, which is gitignored):
+
+1. Google Cloud Console: create a project, enable "Chrome Web Store API".
+2. OAuth consent screen: type External, add your own Google account as a test user.
+3. Credentials: create an OAuth client of type "Web application" with redirect URI `https://developers.google.com/oauthplayground`.
+4. https://developers.google.com/oauthplayground: gear icon, "Use your own OAuth credentials", enter client ID and secret. Scope `https://www.googleapis.com/auth/chromewebstore`, "Authorize APIs" with the account that owns the item, then "Exchange authorization code for tokens".
+5. `cp .env.example .env` and fill in client ID, secret and refresh token.
+
+Publishing the OAuth consent screen to "In production" keeps the refresh token from expiring after 7 days.
+
 ### 🤝 Contributing
 
 Pull requests are welcome! Feel free to open issues for any bugs or ideas.
