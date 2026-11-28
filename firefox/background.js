@@ -45,9 +45,8 @@ function generateAmazonAffiliateLink(url, affiliateId) {
     const parsedUrl = new URL(url);
     
     // Check if our affiliate tag is already present
-    const currentTag = parsedUrl.searchParams.get('tag');
-    if (currentTag === affiliateId) {
-      console.log('Affiliate tag already present, skipping modification');
+    if (parsedUrl.searchParams.has('tag')) {
+      console.log('A partner tag is already present, keeping it');
       return url;
     }
     
@@ -107,25 +106,14 @@ function handleNavigation(details) {
 // Register the event listener with Firefox/Chrome compatibility
 const api = typeof browser !== 'undefined' ? browser : chrome;
 
-if (api && api.webNavigation) {
-  api.webNavigation.onBeforeNavigate.addListener(
-    handleNavigation,
-    {
-      url: [
-        { hostContains: 'amazon.de' },
-        { hostContains: 'amazon.fr' },
-        { hostContains: 'amazon.it' },
-        { hostContains: 'amazon.es' },
-        { hostContains: 'amazon.co.uk' },
-        { hostContains: 'amazon.nl' },
-        { hostContains: 'amazon.com.be' },
-        { hostContains: 'amazon.pl' },
-        { hostContains: 'amazon.se' },
-        { hostContains: 'amazon.ie' }
-      ]
+const action = api && (api.action || api.browserAction);
+if (action) {
+  action.onClicked.addListener((tab) => {
+    if (tab.id !== undefined && tab.url) {
+      handleNavigation({ tabId: tab.id, url: tab.url });
     }
-  );
+  });
   console.log('Monzonline Affiliate Extension loaded for Firefox');
 } else {
-  console.error('WebNavigation API not available');
+  console.error('Browser action API not available');
 }

@@ -3,8 +3,8 @@
 import anyTest, {type TestFn} from 'ava'
 import sinon from 'sinon'
 import {NavigationHandler} from '../navigation-handler.js'
-import {type TestContext, type MockChrome} from './test-types.js'
 import {type WebsiteData} from '../types.js'
+import {type TestContext, type MockChrome} from './test-types.js'
 
 type ExtendedTestContext = TestContext & {
   navigationHandler: NavigationHandler

@@ -1,8 +1,8 @@
 # Privacy Policy / Datenschutzerklärung
 
 **Monzonline Affiliate Tag Injector**  
-Version 1.0  
-Last updated: September 2025
+Version 1.2  
+Last updated: November 2026
 
 ## English
 
@@ -21,13 +21,11 @@ This extension:
 
 ### What the Extension Does
 
-The extension serves a single purpose: automatically adding Monzonline affiliate tags to Amazon URLs when you visit supported Amazon websites.
+The extension serves a single purpose: when you click its icon on a supported Amazon page, it reloads the page with the Monzonline affiliate tag. It never acts without your click and never replaces a tag that is already in the address.
 
 ### Permissions Used
 
-- **webNavigation**: Required to detect when you navigate to Amazon pages
-- **tabs**: Required to redirect to modified URLs with affiliate tags
-- **Host permissions**: Limited to Amazon domains only (amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.uk, amazon.nl, amazon.com.be, amazon.pl, amazon.se, amazon.ie)
+- **activeTab**: Lets the extension read the address of the current tab only at the moment you click its icon, to add the affiliate tag
 
 ### Data Processing
 
@@ -60,13 +58,11 @@ Diese Erweiterung:
 
 ### Was die Erweiterung macht
 
-Die Erweiterung dient einem einzigen Zweck: Das automatische Hinzufügen von Monzonline-Affiliate-Tags zu Amazon-URLs, wenn Sie unterstützte Amazon-Websites besuchen.
+Die Erweiterung dient einem einzigen Zweck: Klicken Sie auf einer unterstützten Amazon-Seite auf ihr Icon, lädt sie die Seite mit dem Monzonline-Affiliate-Tag neu. Ohne Ihren Klick tut sie nichts, und einen bereits vorhandenen Tag ersetzt sie nie.
 
 ### Verwendete Berechtigungen
 
-- **webNavigation**: Erforderlich, um zu erkennen, wann Sie zu Amazon-Seiten navigieren
-- **tabs**: Erforderlich, um zu modifizierten URLs mit Affiliate-Tags weiterzuleiten
-- **Host-Berechtigungen**: Beschränkt auf Amazon-Domains (amazon.de, amazon.fr, amazon.it, amazon.es, amazon.co.uk, amazon.nl, amazon.com.be, amazon.pl, amazon.se, amazon.ie)
+- **activeTab**: Erlaubt nur im Moment Ihres Klicks auf das Icon, die Adresse des aktuellen Tabs zu lesen, um den Affiliate-Tag einzufügen
 
 ### Datenverarbeitung
 

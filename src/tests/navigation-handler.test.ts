@@ -2,8 +2,8 @@
 import anyTest, {type TestFn} from 'ava'
 import sinon from 'sinon'
 import {NavigationHandler} from '../navigation-handler.js'
-import {type TestContext, type MockChrome} from './test-types.js'
 import {type WebsiteData} from '../types.js'
+import {type TestContext, type MockChrome} from './test-types.js'
 
 type ExtendedTestContext = TestContext & {
   lastUpdatedTabUrl?: string
@@ -42,13 +42,25 @@ test.beforeEach((t) => {
   }
 })
 
-test('generateAmazonAffiliateLink should modify the URL with affiliate tag and add ref=nosim', async (t) => {
+test('generateAmazonAffiliateLink keeps an existing tag of another partner', async (t) => {
   const originalUrl =
     'https://www.amazon.com/dp/B0BKC67D3V?tag=oldTag&linkCode=ogi&th=1&psc=1'
+
+  const modifiedUrl =
+    await t.context.navigationHandler.generateAmazonAffiliateLink(
+      originalUrl,
+      t.context.affiliateId,
+    )
+
+  t.is(modifiedUrl, originalUrl)
+})
+
+test('generateAmazonAffiliateLink should modify the URL with affiliate tag and add ref=nosim', async (t) => {
+  const originalUrl =
+    'https://www.amazon.com/dp/B0BKC67D3V?linkCode=ogi&th=1&psc=1'
   const expectedUrl =
-    'https://www.amazon.com/dp/B0BKC67D3V/ref=nosim?tag=' +
-    t.context.affiliateId +
-    '&linkCode=ogi&th=1&psc=1'
+    'https://www.amazon.com/dp/B0BKC67D3V/ref=nosim?linkCode=ogi&th=1&psc=1&tag=' +
+    t.context.affiliateId
 
   const modifiedUrl =
     await t.context.navigationHandler.generateAmazonAffiliateLink(
@@ -61,7 +73,7 @@ test('generateAmazonAffiliateLink should modify the URL with affiliate tag and a
 
 test('generateAmazonAffiliateLink should modify the Amazon search URL with affiliate tag and not add ref=nosim', async (t) => {
   const originalUrl =
-    'https://www.amazon.de/s?field-keywords=apple+airpods+wireless+ear+buds+bluetooth+headphones+with+lightning+charging+case+included+over+24+hours+of+battery+life+effortless+setup+for+iphone&geniuslink=true&tag=oldTag'
+    'https://www.amazon.de/s?field-keywords=apple+airpods+wireless+ear+buds+bluetooth+headphones+with+lightning+charging+case+included+over+24+hours+of+battery+life+effortless+setup+for+iphone&geniuslink=true'
   const expectedUrl =
     'https://www.amazon.de/s?field-keywords=apple+airpods+wireless+ear+buds+bluetooth+headphones+with+lightning+charging+case+included+over+24+hours+of+battery+life+effortless+setup+for+iphone&geniuslink=true&tag=' +
     t.context.affiliateId
@@ -125,7 +137,7 @@ test.serial(
   'handleNavigation should process search URL and modify it with hardcoded affiliate ID',
   async (t) => {
     const details = {
-      url: 'https://www.amazon.de/s?k=apple+airpods+wireless+ear+buds+bluetooth+headphones+with+lightning+charging+case+included+over+24+hours+of+battery+life+effortless+setup+for+iphone&geniuslink=true&tag=macr05-21',
+      url: 'https://www.amazon.de/s?k=apple+airpods+wireless+ear+buds+bluetooth+headphones+with+lightning+charging+case+included+over+24+hours+of+battery+life+effortless+setup+for+iphone&geniuslink=true',
       tabId: 123,
     }
     const expectedUrl =

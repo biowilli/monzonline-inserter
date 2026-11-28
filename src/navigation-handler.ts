@@ -24,11 +24,15 @@ export class NavigationHandler {
 
     try {
       const parsedUrl = new URL(url)
+      if (parsedUrl.searchParams.has('tag')) {
+        return url
+      }
+
       const isSearchPage =
         parsedUrl.pathname.includes('/s') && parsedUrl.search.includes('k=')
 
       // Remove existing referral if present
-      parsedUrl.href = parsedUrl.href.replace(/\/ref=([^/]*)/g, '')
+      parsedUrl.href = parsedUrl.href.replaceAll(/\/ref=([^/]*)/g, '')
 
       if (!isSearchPage && !parsedUrl.pathname.includes('/ref=nosim')) {
         parsedUrl.pathname += parsedUrl.pathname.endsWith('/')

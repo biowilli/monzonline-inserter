@@ -3,7 +3,9 @@
 [![Style: XO Linter](https://img.shields.io/badge/linter-xo-blueviolet)](https://github.com/xojs/xo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-mediumpurple.svg)](https://opensource.org/licenses/MIT)
 
-This Chrome extension inserts your affiliate tag when you visit Amazon.
+This Chrome extension adds the Monzonline affiliate tag to the open Amazon page when you click its icon. It never acts on its own and never replaces a tag that is already in the address.
+
+Since 1.2.0 tagging is user triggered: automatic tagging on every page view conflicts with the Chrome Web Store affiliate policy (user action and disclosure required) and with the Amazon Associates rules on client-side software. The successor project is the AI-Shopping-Assistent (price comparison on click).
 
 ### 🛠 Installation
 
@@ -21,7 +23,7 @@ Alternatively, you can:
 
 ### 💰 Features
 
-The extension will automatically insert your affiliate ID into Amazon search and product pages.<br>
+Click the extension icon on an Amazon search or product page to reload it with the affiliate ID.<br>
 You'll start earning commissions on your referrals.
 
 ### ⚙️ Configuration

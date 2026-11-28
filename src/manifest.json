@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Monzonline Affiliate Tag Injector",
-  "version": "1.1.0",
-  "description": "Automatically injects Monzonline affiliate tags into Amazon URLs for supported countries.",
+  "version": "1.2.0",
+  "description": "Fügt auf Klick aufs Icon den Monzonline-Partner-Tag (Affiliate-Link) in die geöffnete Amazon-Seite ein. Vorhandene Tags bleiben unverändert.",
   "permissions": [
-    "webNavigation"
+    "activeTab"
   ],
   "icons": {
     "16": "favicons/favicon-16x16.png",
@@ -13,20 +13,11 @@
     "128": "favicons/favicon-128x128.png",
     "256": "favicons/favicon-256x256.png"
   },
-  "host_permissions": [
-    "*://amazon.de/*",
-    "*://amazon.fr/*",
-    "*://amazon.it/*",
-    "*://amazon.es/*",
-    "*://amazon.co.uk/*",
-    "*://amazon.nl/*",
-    "*://amazon.com.be/*",
-    "*://amazon.pl/*",
-    "*://amazon.se/*",
-    "*://amazon.ie/*"
-  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
+  },
+  "action": {
+    "default_title": "Amazon-Seite mit Monzonline-Partner-Link neu laden (Affiliate)"
   }
 }

@@ -3,9 +3,9 @@ import {websitesData} from './websites.js'
 
 if (typeof chrome !== 'undefined') {
   const navigationHandler = new NavigationHandler(websitesData, chrome)
-  chrome.webNavigation.onBeforeNavigate.addListener(
-    async (details: any) => {
-      await navigationHandler.handleNavigation(details)
-    },
-  )
+  chrome.action.onClicked.addListener(async (tab) => {
+    if (tab.id !== undefined && tab.url) {
+      await navigationHandler.handleNavigation({tabId: tab.id, url: tab.url})
+    }
+  })
 }
