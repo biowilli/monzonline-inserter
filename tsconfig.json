@@ -2,7 +2,9 @@
   "extends": "@sindresorhus/tsconfig",
   "compilerOptions": {
     "module": "Node16",
+    "rootDir": "src",
     "outDir": "dist",
+    "types": ["chrome"],
     "sourceMap": true
   },
   "include": [
