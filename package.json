@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@ava/typescript": "^4.1.0",
-    "@sindresorhus/tsconfig": "^5.0.0",
+    "@sindresorhus/tsconfig": "^9.0.0",
     "@types/chrome": "^0.3.0",
     "@types/sinon": "^17.0.3",
     "ava": "^6.1.2",
