@@ -2,9 +2,18 @@
 
 **Monzonline Affiliate Tag Injector**  
 Version 1.0  
-Last updated: September 2025
+Last updated: 15 December 2026
 
 ## English
+
+### Controller
+
+Monz Online LLC  
+7901 4th St N #37795  
+St. Petersburg, FL 33702  
+United States  
+Represented by Philipp Alexander Monz, Managing Member  
+E-mail: philipp@monz.online
 
 ### Data Collection
 
@@ -39,11 +48,20 @@ We do not share, sell, or transfer any data to third parties because we don't co
 
 ### Contact
 
-For questions about this privacy policy, please contact the extension developer through the Chrome Web Store.
+For questions about this privacy policy, please e-mail philipp@monz.online.
 
 ---
 
 ## Deutsch
+
+### Verantwortlicher
+
+Monz Online LLC  
+7901 4th St N #37795  
+St. Petersburg, FL 33702  
+USA  
+Vertreten durch: Philipp Alexander Monz (Managing Member)  
+E-Mail: philipp@monz.online
 
 ### Datensammlung
 
@@ -78,7 +96,7 @@ Wir teilen, verkaufen oder übertragen keine Daten an Dritte, da wir keine Daten
 
 ### Kontakt
 
-Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte über den Chrome Web Store an den Entwickler der Erweiterung.
+Bei Fragen zu dieser Datenschutzerklärung schreiben Sie bitte an philipp@monz.online.
 
 ---
 
